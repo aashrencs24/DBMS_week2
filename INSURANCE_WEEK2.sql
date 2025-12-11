@@ -78,6 +78,9 @@ select avg(damage_amount) from participated;
 select name from person, participated where person.driver_id = participated.driver_id and participated.damage_amount>(select avg(damage_amount) from participated where damage_amount is not NULL);
 select max(damage_amount) from participated;
 
+select * from car order by car.year ASC;
+
+
 SELECT COUNT(DISTINCT o.driver_id) AS total_owners_in_2008
 FROM accident a
 JOIN participated p ON a.report_num = p.report_num
@@ -92,3 +95,40 @@ WHERE c.model = 'Lancer';
 select count(distinct name) from person, accident;
 
 
+
+
+select accident_date, location from accident;
+
+
+
+select driver_id from participated where damage_amount>=25000;
+
+
+select driver_id, o.reg_num, model, year from owns o, car c where o.reg_num=c.reg_num;
+
+
+select driver_id, a.report_num, accident_date, location, damage_amount from accident a, participated p where a.report_num=p.report_num;
+
+
+select report_num, sum(damage_amount) "Total Damage" from participated group by report_num;
+
+select o.reg_num from owns o, participated p where o.reg_num not in (select reg_num from participated);
+
+select MAX(accident_date) "Latest Accident" from accident;
+
+
+select driver_id, AVG(damage_amount) from participated group by driver_id;
+
+
+Update participated set damage_amount=4000 where reg_num="KA095477";
+
+select * from participated;
+
+select driver_id, MAX(damage_amount) "Max Damage" from participated group by driver_id,damage_amount;
+
+select c.model, p.damage_amount from car c, participated p where c.reg_num=p.reg_num and damage_amount>20000;
+
+
+create view report as select count(DISTINCT driver_id), SUM(damage_amount) from participated;
+
+select * from report;
